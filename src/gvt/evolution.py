@@ -30,9 +30,6 @@ MIN_PERIODS = 8
 
 WEEKDAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
-# Widest column a single period gets when the axis is short
-MAX_COLUMN_WIDTH = 4
-
 # Eighth blocks growing right from the left edge, indexed by eighths filled (0-8)
 LEFT_BLOCKS = " ▏▎▍▌▋▊▉█"
 
@@ -242,7 +239,7 @@ def frequency_layout(
     start = min(first, history_start) if history_start else first
     granularity = choose_granularity(start, end, width)
     total = max(count_periods(start, end, granularity), MIN_PERIODS)
-    column_width = max(1, min(MAX_COLUMN_WIDTH, width // total))
+    column_width = max(1, width // total)
     axis_start = periods_before(period_start(end, granularity), granularity, total - 1)
     return granularity, axis_start, column_width
 

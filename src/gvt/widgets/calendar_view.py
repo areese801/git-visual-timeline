@@ -46,7 +46,8 @@ PAGE_WEEKS = 52
 
 class CalendarView(EvolutionView):
     """
-    7 x 53 grid of days shaded by commit count, ending at the newest commit.
+    7-row grid of days shaded by commit count, ending at the newest commit:
+    a year (53 weeks), or as many weeks as fit on a wide terminal.
 
     h/l move a week, j/k a day, [ / ] page a year, Enter lists the day's commits.
     """
@@ -95,7 +96,8 @@ class CalendarView(EvolutionView):
     @property
     def weeks(self) -> int:
         fit = (self.size.width - GUTTER) // self.cell_width
-        return max(1, min(CALENDAR_WEEKS, fit))
+        # Single-width cells mean a narrow terminal: keep that to a year
+        return max(1, min(CALENDAR_WEEKS, fit) if self.cell_width == 1 else fit)
 
     def window(self) -> tuple[date, date]:
         """
