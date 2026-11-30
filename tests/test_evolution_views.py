@@ -144,7 +144,21 @@ class TestCalendarView:
             assert lines[8].rstrip().endswith("v1.0▲")
             assert "2 commits" in lines[-1]
             assert view.cell_width == 2
-            assert len(lines[1]) == 4 + 53 * 2
+            assert view.weeks == 58  # (120 - 4) // 2: wider than a year
+            assert len(lines[1]) == 4 + 58 * 2
+
+    async def test_wide_terminal_shows_more_weeks(self):
+        host, view, _ = await _mounted_calendar()
+        async with host.run_test(size=(244, 14)) as pilot:
+            view.set_data(COMMITS, TAGS)
+            await pilot.pause()
+            assert (view.cell_width, view.weeks) == (2, 120)
+            first, last = view.window()
+            assert last == date(2026, 11, 22)  # Sunday of the newest commit's week
+            assert first == date(2024, 8, 5)  # 119 weeks before the newest week
+            lines = view.render().plain.split("\n")
+            assert len(lines[1]) == 4 + 120 * 2
+            assert "Jan'25" in lines[0] and "Jan'26" in lines[0]
 
     async def test_narrow_terminal_uses_single_width_cells(self):
         host, view, _ = await _mounted_calendar()

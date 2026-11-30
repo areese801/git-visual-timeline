@@ -177,7 +177,12 @@ class TestPeriods:
         granularity, start, width = frequency_layout(date(2026, 11, 16), date(2026, 11, 17), 113)
         assert granularity == "day"
         assert start == date(2026, 11, 10)  # 8 days ending today
-        assert width == 4
+        assert width == 14  # 113 // 8: the bars fill the chart
+
+    def test_frequency_layout_fills_a_wide_terminal(self):
+        # Two weeks of history on a 238-column chart: 14 daily bars, 17 cells each
+        granularity, start, width = frequency_layout(date(2026, 11, 15), date(2026, 11, 28), 238)
+        assert (granularity, start, width) == ("day", date(2026, 11, 15), 17)
 
     def test_frequency_layout_long_history_keeps_its_span(self):
         granularity, start, width = frequency_layout(date(2024, 1, 3), date(2026, 11, 17), 113)

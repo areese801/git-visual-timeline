@@ -79,7 +79,7 @@ Press `v` to see how code grew over time. It covers whatever is highlighted in t
 
 ![Evolution](https://raw.githubusercontent.com/areese801/git-visual-timeline/main/assets/gvt-evolution.gif)
 
-- **Calendar** — a year of days shaded by commit count, like a GitHub contribution graph. `[` / `]` page back and forward a year.
+- **Calendar** — a year of days shaded by commit count, like a GitHub contribution graph (more than a year when the terminal is wide). `[` / `]` page back and forward a year.
 - **Frequency** — lines added (up) and deleted (down) across the project's whole history, from the repo's first commit to today, in daily bars when they fit and weekly, monthly or yearly bars otherwise. Press `m` for **volume** mode: the code's size over time above churn bars (lines added + deleted), like price and volume on a stock chart. The status line shows how much of the code changed in that period.
 - **Hotspots** — the files that change most often, ranked by commit count with recent commits counting more: a commit's weight halves every quarter of the history shown (at least every 30 days), so `t 3m` focuses on the last few months. Each row shows the commit count, lines added and deleted, and when the file last changed. Files that no longer exist are left out. Press `Enter` to open a file in the timeline.
 - **Release tags** marked on both time axes.
